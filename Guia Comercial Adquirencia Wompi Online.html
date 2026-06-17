@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Guía Comercial — Adquirencia & Wompi | Bancolombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --negro: #111111;
+  --amarillo: #FDDA24;
+  --azul: #003087;
+  --azul2: #0A4DB0;
+  --blanco: #FFFFFF;
+  --gris: #F4F6FB;
+  --gris2: #E8ECF4;
+  --gris3: #666666;
+  --verde: #00875A;
+  --verde2: #006644;
+  --naranja: #E65C00;
+  --morado: #5B2D8E;
+  --rojo: #C0392B;
+  --teal: #0097A7;
+}
+
+html, body {
+  height: 100%;
+  background: #F0F2F7;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: var(--negro);
+}
+
+/* ── APP SHELL ── */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--blanco);
+  box-shadow: 0 0 40px rgba(0,0,0,0.12);
+}
+
+/* ── HEADER ── */
+#header {
+  background: var(--negro);
+  padding: 14px 18px 10px;
+  border-bottom: 3px solid var(--amarillo);
+  flex-shrink: 0;
+}
+#header h1 {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--amarillo);
+  letter-spacing: 0.5px;
+}
+#header p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 2px;
+}
+
+/* ── PROGRESS ── */
+#progress-bar {
+  height: 4px;
+  background: var(--gris2);
+  flex-shrink: 0;
+}
+#progress-fill {
+  height: 100%;
+  background: var(--amarillo);
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* ── BREADCRUMB ── */
+#breadcrumb {
+  padding: 8px 18px;
+  background: var(--gris);
+  border-bottom: 1px solid var(--gris2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  min-height: 36px;
+}
+.crumb {
+  font-size: 10px;
+  color: var(--gris3);
+  font-weight: 600;
+}
+.crumb-sep { font-size: 10px; color: #BBBBBB; }
+.crumb.current { color: var(--azul); }
+
+/* ── MAIN CONTENT ── */
+#main {
+  flex: 1;
+  padding: 20px 18px;
+  overflow-y: auto;
+}
+
+/* ── STEP CARD ── */
+.step-card {
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.step-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.step-question {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--negro);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.step-hint {
+  font-size: 13px;
+  color: var(--gris3);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+/* ── OPTION BUTTONS ── */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--gris2);
+  background: var(--blanco);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.option-btn:active { transform: scale(0.98); }
+.option-btn.yes {
+  border-color: var(--verde);
+  background: #F0FBF7;
+}
+.option-btn.yes:hover { background: #E0F7EF; }
+.option-btn.no {
+  border-color: #E0C0C0;
+  background: #FFF5F5;
+}
+.option-btn.no:hover { background: #FFE8E8; }
+.option-btn.neutral {
+  border-color: var(--azul2);
+  background: #EFF4FF;
+}
+.option-btn.neutral:hover { background: #E0EBFF; }
+.option-btn.option-a {
+  border-color: var(--amarillo);
+  background: #FFFDE6;
+}
+.option-btn.option-b {
+  border-color: var(--morado);
+  background: #F5F0FF;
+}
+.option-btn.option-c {
+  border-color: var(--teal);
+  background: #E8F8FA;
+}
+
+.option-icon { font-size: 22px; flex-shrink: 0; }
+.option-text { flex: 1; }
+.option-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--negro);
+  display: block;
+}
+.option-desc {
+  font-size: 11.5px;
+  color: var(--gris3);
+  margin-top: 2px;
+  display: block;
+}
+.option-arrow { font-size: 16px; color: #BBBBBB; flex-shrink: 0; }
+
+/* ── RESULT CARD ── */
+.result-card {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  animation: slideIn 0.35s ease;
+}
+.result-header {
+  padding: 20px 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.result-icon-big { font-size: 40px; }
+.result-tag {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 3px;
+}
+.result-name {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.result-body { padding: 16px 18px 20px; background: var(--blanco); }
+.result-desc {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.result-steps { margin-bottom: 16px; }
+.result-steps h4 {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gris3);
+  margin-bottom: 10px;
+}
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--negro);
+  color: var(--amarillo);
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-text { font-size: 13px; color: #333; line-height: 1.4; }
+
+.result-tip {
+  background: #FFFDE6;
+  border-left: 3px solid var(--amarillo);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #444;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── FOOTER ── */
+#footer {
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--gris2);
+  background: var(--blanco);
+  flex-shrink: 0;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1.5px solid var(--gris2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris3);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.back-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.back-btn:not(:disabled):active { background: var(--gris); }
+.restart-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--negro);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--amarillo);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.restart-btn:active { transform: scale(0.97); }
+.step-counter {
+  font-size: 11px;
+  color: var(--gris3);
+  font-weight: 700;
+}
+
+/* ── RESULT COLORS ── */
+.res-wompi    { background: linear-gradient(135deg, #7B2FBE 0%, #5B2D8E 100%); color: white; }
+.res-wompi .result-tag { color: rgba(255,255,255,0.7); }
+.res-wompi .result-name { color: white; }
+
+.res-pink     { background: linear-gradient(135deg, #D81B60 0%, #AD1457 100%); color: white; }
+.res-pink .result-tag { color: rgba(255,255,255,0.7); }
+.res-pink .result-name { color: white; }
+
+.res-tap      { background: linear-gradient(135deg, #00695C 0%, #004D40 100%); color: white; }
+.res-tap .result-tag { color: rgba(255,255,255,0.7); }
+.res-tap .result-name { color: white; }
+
+.res-credibanco { background: linear-gradient(135deg, #1565C0 0%, #003087 100%); color: white; }
+.res-credibanco .result-tag { color: rgba(255,255,255,0.7); }
+.res-credibanco .result-name { color: white; }
+
+.res-redeban  { background: linear-gradient(135deg, #E65C00 0%, #BF360C 100%); color: white; }
+.res-redeban .result-tag { color: rgba(255,255,255,0.7); }
+.res-redeban .result-name { color: white; }
+
+.res-pdv      { background: linear-gradient(135deg, #00897B 0%, #00695C 100%); color: white; }
+.res-pdv .result-tag { color: rgba(255,255,255,0.7); }
+.res-pdv .result-name { color: white; }
+
+.res-novedad  { background: linear-gradient(135deg, #F57C00 0%, #E65100 100%); color: white; }
+.res-novedad .result-tag { color: rgba(255,255,255,0.7); }
+.res-novedad .result-name { color: white; }
+
+.res-pyme     { background: linear-gradient(135deg, #37474F 0%, #263238 100%); color: white; }
+.res-pyme .result-tag { color: rgba(255,255,255,0.7); }
+.res-pyme .result-name { color: white; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="header">
+    <h1>🏧 Guía Comercial — Adquirencia</h1>
+    <p>Bancolombia · Wompi · Herramienta de decisión</p>
+  </div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="breadcrumb"></div>
+  <div id="main"></div>
+  <div id="footer">
+    <button class="back-btn" id="backBtn" onclick="goBack()" disabled>← Atrás</button>
+    <span class="step-counter" id="stepCounter">Inicio</span>
+    <button class="restart-btn" onclick="restart()">↺ Reiniciar</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// ÁRBOL DE DECISIÓN
+// ═══════════════════════════════════════════════════════════
+const tree = {
+
+  start: {
+    icon: '🤝',
+    question: '¿El cliente recibe pagos con tarjetas actualmente?',
+    hint: 'Pregunta al comercio si ya acepta tarjetas débito o crédito de sus clientes.',
+    options: [
+      { label: 'Sí, ya recibe pagos con tarjeta', icon: '✅', style: 'yes', next: 'recibe_por_banco' },
+      { label: 'No, no recibe pagos con tarjeta', icon: '❌', style: 'no', next: 'no_tarjeta' },
+    ]
+  },
+
+  // ── RAMA: SÍ RECIBE TARJETAS ──────────────────────────
+  recibe_por_banco: {
+    icon: '🏦',
+    question: '¿Los pagos los recibe por Bancolombia?',
+    hint: 'Verificar si el datáfono o pasarela actual es de Bancolombia/Wompi.',
+    options: [
+      { label: 'Sí, por Bancolombia', icon: '✅', style: 'yes', next: 'tiene_ecommerce' },
+      { label: 'No, es de otro proveedor', icon: '❌', style: 'no', next: 'conservar_datafono' },
+    ]
+  },
+
+  tiene_ecommerce: {
+    icon: '🛒',
+    question: '¿Tiene o quiere tener tienda de e-commerce?',
+    hint: 'Verificar si el comercio vende o quiere vender en línea.',
+    options: [
+      { label: 'Sí, tiene o quiere tienda online', icon: '💻', style: 'yes', next: 'result_pink_wompi' },
+      { label: 'No, solo ventas presenciales', icon: '🏪', style: 'no', next: 'result_profundizar' },
+    ]
+  },
+
+  conservar_datafono: {
+    icon: '💳',
+    question: '¿El cliente desea conservar su datáfono actual?',
+    hint: 'Algunos comercios tienen contrato vigente o prefieren no cambiar el dispositivo.',
+    options: [
+      { label: 'Sí, quiere conservarlo', icon: '🔒', style: 'yes', next: 'cambio_pagador' },
+      { label: 'No, está dispuesto a cambiar', icon: '🔄', style: 'no', next: 'result_pdv_wompi_cambio' },
+    ]
+  },
+
+  cambio_pagador: {
+    icon: '🔄',
+    question: '¿Es cliente de Bancolombia?',
+    hint: 'Verificar si tiene cuenta corriente o de ahorros en Bancolombia.',
+    options: [
+      { label: 'Sí, es cliente Bancolombia', icon: '✅', style: 'yes', next: 'result_novedad_cambio' },
+      { label: 'No es cliente Bancolombia', icon: '❌', style: 'no', next: 'es_persona_natural_cambio' },
+    ]
+  },
+
+  es_persona_natural_cambio: {
+    icon: '👤',
+    question: '¿Es persona natural?',
+    hint: 'Determinar si es persona natural o jurídica (empresa).',
+    options: [
+      { label: 'Sí, es persona natural', icon: '🙋', style: 'yes', next: 'result_apertura_wompi' },
+      { label: 'No, es persona jurídica', icon: '🏢', style: 'no', next: 'result_proceso_pyme' },
+    ]
+  },
+
+  // ── RAMA: NO RECIBE TARJETAS ──────────────────────────
+  no_tarjeta: {
+    icon: '📊',
+    question: '¿Qué tipo de ventas tiene el comercio?',
+    hint: 'Identificar si las ventas son principalmente digitales o presenciales.',
+    options: [
+      { label: 'Digitales (online, redes, links)', icon: '💻', style: 'neutral', next: 'result_pdv_wompi_digital' },
+      { label: 'Presenciales (local físico)', icon: '🏪', style: 'option-a', next: 'nivel_transaccional' },
+    ]
+  },
+
+  nivel_transaccional: {
+    icon: '📈',
+    question: '¿Cuál es el nivel de ventas mensual aproximado?',
+    hint: 'Esto define el modelo de datáfono más adecuado para el comercio.',
+    options: [
+      { label: 'Baja — hasta $50MM al año', icon: '🟡', style: 'option-a', desc: 'Menos de $4MM mensuales', next: 'result_tap_to_phone' },
+      { label: 'Media/Alta — más de $50MM al año', icon: '🟢', style: 'yes', desc: 'Más de $4MM mensuales', next: 'modalidad_datafono' },
+    ]
+  },
+
+  modalidad_datafono: {
+    icon: '🏧',
+    question: '¿Cómo prefiere obtener el datáfono?',
+    hint: 'El modelo de adquisición define qué red y dispositivo ofrecer.',
+    options: [
+      { label: 'Compra — pago único', icon: '💰', style: 'option-a', desc: 'El comercio paga el dispositivo una vez', next: 'trx_mensuales' },
+      { label: 'Arriendo — cuota mensual', icon: '📅', style: 'option-b', desc: 'El comercio paga una renta mensual', next: 'result_redeban' },
+    ]
+  },
+
+  trx_mensuales: {
+    icon: '🔢',
+    question: '¿Tiene más de 60 transacciones mensuales?',
+    hint: 'Este umbral define si el datáfono Wompi es viable en modelo de compra.',
+    options: [
+      { label: 'Sí, más de 60 trx/mes', icon: '✅', style: 'yes', next: 'result_datafono_wompi' },
+      { label: 'No, menos de 60 trx/mes', icon: '❌', style: 'no', next: 'result_datafono_credibanco' },
+    ]
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // RESULTADOS
+  // ═══════════════════════════════════════════════════════════
+
+  result_pink_wompi: {
+    type: 'result',
+    colorClass: 'res-pink',
+    icon: '🛍️',
+    tag: 'Solución recomendada',
+    name: 'Pink Wompi\n(Profundización e-commerce)',
+    desc: 'El cliente ya acepta pagos con Bancolombia y tiene canal digital. La oportunidad es profundizar con Pink Wompi para potenciar sus ventas online.',
+    steps: [
+      'Confirmar que tiene Wompi activo y funcionando',
+      'Presentar funcionalidades de Pink Wompi para e-commerce',
+      'Mostrar opciones de integración con su tienda online',
+      'Activar el proceso de vinculación del canal digital',
+    ],
+    tip: '💡 Momento ideal para mencionar el MDR del 1.99% y las ventajas de BNPL en el checkout para aumentar su ticket promedio.',
+  },
+
+  result_profundizar: {
+    type: 'result',
+    colorClass: 'res-wompi',
+    icon: '📊',
+    tag: 'Solución recomendada',
+    name: 'Profundización\nEcosistema Bancolombia',
+    desc: 'El cliente ya está en el ecosistema. La oportunidad es activar Plink y Bista para generar más valor y aumentar el costo de cambio.',
+    steps: [
+      'Verificar si tiene Plink activo',
+      'Activar Plink si no lo usa — es gratuito',
+      'Demostrar un insight de su negocio con Plink',
+      'Presentar Bista para control de tesorería',
+    ],
+    tip: '💡 Un comercio que usa Plink + Bista no se va a la competencia. Aprovechar para mencionar Credipago preaprobado.',
+  },
+
+  result_novedad_cambio: {
+    type: 'result',
+    colorClass: 'res-novedad',
+    icon: '🔄',
+    tag: 'Proceso a gestionar',
+    name: 'Novedad Cambio\nde Pagador',
+    desc: 'El cliente quiere conservar su datáfono pero cambiar el banco receptor. Se gestiona una novedad de cambio de pagador hacia Bancolombia.',
+    steps: [
+      'Confirmar datos del datáfono actual (red, número terminal)',
+      'Iniciar proceso de Novedad Cambio de Pagador',
+      'Vincular a Wompi para recibir los abonos en Bancolombia',
+      'Confirmar activación en 3-5 días hábiles',
+    ],
+    tip: '💡 Una vez migrado, activar Plink de inmediato para mostrar el valor diferencial del ecosistema.',
+  },
+
+  result_apertura_wompi: {
+    type: 'result',
+    colorClass: 'res-wompi',
+    icon: '📱',
+    tag: 'Proceso a gestionar',
+    name: 'Apertura Digital +\nAfiliación Wompi',
+    desc: 'El cliente no es cliente Bancolombia pero es persona natural. Se abre cuenta digital y se afilia a Wompi en el mismo proceso.',
+    steps: [
+      'Iniciar apertura de cuenta de ahorros digital Bancolombia',
+      'Proceso completamente digital — sin ir a oficina',
+      'Una vez con cuenta activa, afiliar a Wompi',
+      'Activar Plink de forma gratuita',
+    ],
+    tip: '💡 La apertura digital es el primer paso para traer al cliente al ecosistema completo.',
+  },
+
+  result_proceso_pyme: {
+    type: 'result',
+    colorClass: 'res-pyme',
+    icon: '🏢',
+    tag: 'Referir proceso',
+    name: 'Proceso Comercial\nPyME',
+    desc: 'El cliente es persona jurídica y no es cliente Bancolombia. Requiere vinculación empresarial con validación pendiente con Ana para revisar proceso.',
+    steps: [
+      'Referir al proceso comercial PyME de Bancolombia',
+      'Coordinar validación pendiente con Ana',
+      'Recopilar documentos: RUT, cámara y comercio, estados financieros',
+      'Hacer seguimiento al proceso de vinculación empresarial',
+    ],
+    tip: '💡 Mantener contacto cercano durante el proceso. Una vez vinculado, tiene acceso al ecosistema completo.',
+  },
+
+  result_pdv_wompi_cambio: {
+    type: 'result',
+    colorClass: 'res-pdv',
+    icon: '💳',
+    tag: 'Solución recomendada',
+    name: 'PDV Wompi\n(Nuevo datáfono)',
+    desc: 'El cliente tiene datáfono de otro proveedor y está dispuesto a cambiar. Se ofrece el PDV Wompi con el MDR más bajo del mercado.',
+    steps: [
+      'Confirmar que está dispuesto a cancelar el contrato actual',
+      'Presentar oferta PDV Wompi con MDR 1.99%',
+      'Verificar si es cliente Bancolombia — si no, apertura digital',
+      'Iniciar proceso de afiliación Wompi',
+    ],
+    tip: '💡 El MDR del 1.99% es el más bajo del mercado. Bold cobra 2.89%, Wompi independiente 2.65%. Úsalo como argumento de entrada.',
+  },
+
+  result_pdv_wompi_digital: {
+    type: 'result',
+    colorClass: 'res-pdv',
+    icon: '💻',
+    tag: 'Solución recomendada',
+    name: 'PDV Wompi\n(Canal Digital)',
+    desc: 'El cliente vende digitalmente pero no acepta tarjetas. Wompi es la solución ideal para empezar a recibir pagos online de forma inmediata.',
+    steps: [
+      'Verificar si es cliente Bancolombia',
+      'Si no: apertura cuenta digital + afiliación Wompi',
+      'Si sí: afiliación directa a Wompi en modelo Negocios',
+      'Activar links de pago, checkout o integración con su canal',
+    ],
+    tip: '💡 El modelo Negocios de Wompi se activa en horas, sin trámites previos. Ideal para emprendedores digitales.',
+  },
+
+  result_tap_to_phone: {
+    type: 'result',
+    colorClass: 'res-tap',
+    icon: '📲',
+    tag: 'Solución recomendada',
+    name: 'Tap to Phone',
+    desc: 'Ventas presenciales de bajo volumen. Tap to Phone convierte el celular del comerciante en datáfono, sin necesidad de comprar hardware.',
+    steps: [
+      'Confirmar que tiene smartphone Android compatible',
+      'Verificar que es o puede ser cliente Bancolombia',
+      'Descargar app Tap to Phone de Bancolombia/Wompi',
+      'Activar y hacer prueba de pago en el momento',
+    ],
+    tip: '💡 Sin costo de dispositivo, sin instalación. Ideal para comerciantes informales — la puerta de entrada perfecta al ecosistema.',
+  },
+
+  result_datafono_wompi: {
+    type: 'result',
+    colorClass: 'res-wompi',
+    icon: '🏧',
+    tag: 'Solución recomendada',
+    name: 'Datáfono Wompi\n(Compra)',
+    desc: 'Alto volumen y compra de dispositivo. El datáfono Wompi en modelo de compra es la mejor opción para comercios con más de 60 transacciones mensuales.',
+    steps: [
+      'Confirmar volumen promedio mensual de transacciones',
+      'Presentar opciones de datáfono Wompi disponibles',
+      'Gestionar compra del dispositivo',
+      'Activar y vincular a cuenta Bancolombia',
+    ],
+    tip: '💡 Con +60 trx/mes, el retorno de la inversión del datáfono es rápido. Activar Plink desde el primer día.',
+  },
+
+  result_datafono_credibanco: {
+    type: 'result',
+    colorClass: 'res-credibanco',
+    icon: '🏦',
+    tag: 'Solución recomendada',
+    name: 'Datáfono Credibanco\n(Compra)',
+    desc: 'Volumen medio con compra de dispositivo. Con menos de 60 trx/mes, el datáfono Credibanco en modelo compra es más conveniente.',
+    steps: [
+      'Explicar las condiciones del datáfono Credibanco',
+      'Confirmar que los abonos llegarán a cuenta Bancolombia',
+      'Gestionar proceso de compra y vinculación',
+      'Activar Plink para generar valor adicional',
+    ],
+    tip: '💡 Aunque el datáfono sea Credibanco, los abonos en Bancolombia permiten activar Plink y el ecosistema completo.',
+  },
+
+  result_redeban: {
+    type: 'result',
+    colorClass: 'res-redeban',
+    icon: '📅',
+    tag: 'Solución recomendada',
+    name: 'Datáfono Redeban/Minipro\n(Arriendo)',
+    desc: 'El comercio prefiere pagar una renta mensual en lugar de comprar el dispositivo. Redeban/Minipro en modelo de arriendo.',
+    steps: [
+      'Presentar opciones de arriendo disponibles con Redeban/Minipro',
+      'Explicar la tarifa mensual y condiciones mínimas de uso',
+      'Confirmar que los abonos van a cuenta Bancolombia',
+      'Gestionar la instalación del dispositivo',
+    ],
+    tip: '💡 Recordar el mínimo de 30 transacciones mensuales para evitar cargos adicionales por inactividad.',
+  },
+
+};
+
+// ═══════════════════════════════════════════════════════════
+// ENGINE
+// ═══════════════════════════════════════════════════════════
+let history = [];
+let currentKey = 'start';
+const totalSteps = 5;
+
+function getNode(key) { return tree[key]; }
+
+function render(key) {
+  currentKey = key;
+  const node = getNode(key);
+  const main = document.getElementById('main');
+
+  updateProgress();
+  updateBreadcrumb();
+  updateFooter();
+
+  if (node.type === 'result') {
+    renderResult(node);
+  } else {
+    renderQuestion(node);
+  }
+}
+
+function renderQuestion(node) {
+  const main = document.getElementById('main');
+  const optionsHTML = node.options.map(opt => `
+    <button class="option-btn ${opt.style}" onclick="choose('${opt.next}', '${opt.label}')">
+      <span class="option-icon">${opt.icon}</span>
+      <span class="option-text">
+        <span class="option-label">${opt.label}</span>
+        ${opt.desc ? `<span class="option-desc">${opt.desc}</span>` : ''}
+      </span>
+      <span class="option-arrow">›</span>
+    </button>
+  `).join('');
+
+  main.innerHTML = `
+    <div class="step-card">
+      <div class="step-icon">${node.icon}</div>
+      <div class="step-question">${node.question}</div>
+      ${node.hint ? `<div class="step-hint">${node.hint}</div>` : ''}
+      <div class="options">${optionsHTML}</div>
+    </div>
+  `;
+}
+
+function renderResult(node) {
+  const main = document.getElementById('main');
+  const stepsHTML = node.steps.map((s, i) => `
+    <div class="step-item">
+      <div class="step-num">${i+1}</div>
+      <div class="step-text">${s}</div>
+    </div>
+  `).join('');
+
+  main.innerHTML = `
+    <div class="result-card">
+      <div class="result-header ${node.colorClass}">
+        <span class="result-icon-big">${node.icon}</span>
+        <div>
+          <div class="result-tag">${node.tag}</div>
+          <div class="result-name">${node.name.replace('\n', '<br>')}</div>
+        </div>
+      </div>
+      <div class="result-body">
+        <div class="result-desc">${node.desc}</div>
+        <div class="result-steps">
+          <h4>Pasos a seguir</h4>
+          ${stepsHTML}
+        </div>
+        <div class="result-tip">${node.tip}</div>
+      </div>
+    </div>
+  `;
+}
+
+function choose(nextKey, label) {
+  history.push({ key: currentKey, label });
+  render(nextKey);
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (history.length === 0) return;
+  const prev = history.pop();
+  render(prev.key);
+  window.scrollTo(0, 0);
+}
+
+function restart() {
+  history = [];
+  render('start');
+  window.scrollTo(0, 0);
+}
+
+function updateProgress() {
+  const pct = Math.min((history.length / totalSteps) * 100, 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function updateBreadcrumb() {
+  const bc = document.getElementById('breadcrumb');
+  if (history.length === 0) {
+    bc.innerHTML = '<span class="crumb current">Inicio</span>';
+    return;
+  }
+  let html = '<span class="crumb" onclick="restart()" style="cursor:pointer">Inicio</span>';
+  history.forEach((h, i) => {
+    const short = h.label.length > 18 ? h.label.substring(0, 18) + '…' : h.label;
+    html += `<span class="crumb-sep">›</span><span class="crumb">${short}</span>`;
+  });
+  bc.innerHTML = html;
+}
+
+function updateFooter() {
+  const backBtn = document.getElementById('backBtn');
+  const counter = document.getElementById('stepCounter');
+  const node = getNode(currentKey);
+  backBtn.disabled = history.length === 0;
+  if (node.type === 'result') {
+    counter.textContent = '✅ Resultado';
+  } else {
+    counter.textContent = `Paso ${history.length + 1}`;
+  }
+}
+
+// INIT
+render('start');
+</script>
+</body>
+</html>
